@@ -1,0 +1,11 @@
+[default]
+# Rocket binds 127.0.0.1 by default, which inside a container means the service is
+# unreachable from outside it. Anything deployed has to listen on all interfaces.
+address = "0.0.0.0"
+
+# The port is overridden by ROCKET_PORT at runtime, which the start command sets
+# from Railway's PORT.
+port = 8080
+
+[release]
+address = "0.0.0.0"

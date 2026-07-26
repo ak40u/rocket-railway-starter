@@ -1,0 +1,15 @@
+[package]
+name = "rocket-railway-starter"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+rocket = { version = "0.5.1", features = ["json"] }
+serde = { version = "1.0", features = ["derive"] }
+
+[profile.release]
+# A smaller binary means a smaller image and a faster cold start; link-time
+# optimisation costs build time once and pays back on every deploy.
+lto = true
+codegen-units = 1
+strip = true
