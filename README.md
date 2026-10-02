@@ -32,7 +32,7 @@ Three details worth keeping if you rewrite this:
 
 - **Dependencies are built before the sources are copied.** The build stage
   compiles a placeholder `main.rs` first, so editing real code reuses that cached
-  layer instead of rebuilding all 162 crates. Rust rewards this more than most
+  layer instead of rebuilding all 165 crates. Rust rewards this more than most
   languages.
 - **`ROCKET_PORT` is set from `PORT` in the entrypoint.** Rocket reads its own
   environment variable; the platform provides a different one.

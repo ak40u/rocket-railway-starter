@@ -1,7 +1,7 @@
 # Build stage. Rust compiles slowly, so dependencies are built from the manifests
 # alone first: editing src/ then reuses that cached layer instead of rebuilding
 # every crate.
-FROM rust:1.97.1-alpine3.22 AS build
+FROM rust:1.99.0-alpine3.24 AS build
 RUN apk add --no-cache musl-dev
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
@@ -13,7 +13,7 @@ RUN touch src/main.rs && cargo build --release
 
 # Runtime stage: a statically linked binary needs no toolchain, so the image is
 # the binary plus a config file.
-FROM alpine:3.22
+FROM alpine:3.24
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app
 COPY --from=build /build/target/release/rocket-railway-starter ./app
